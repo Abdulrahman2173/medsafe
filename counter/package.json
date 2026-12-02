@@ -1,0 +1,2 @@
+{ "name": "medsafe-counter", "version": "1.0.0", "type": "module", "private": true,
+  "scripts": { "test": "node --test tests/logic.test.mjs", "serve": "python3 -m http.server 8080 --directory src" } }

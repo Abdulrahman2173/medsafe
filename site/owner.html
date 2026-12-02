@@ -1,0 +1,83 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner page | MedSafe Access</title><link rel="icon" href="/img/logo.svg?v=4" type="image/svg+xml"><link rel="stylesheet" href="/css/style.css"><script src="/js/app.js"></script><script src="/js/fx.js" defer></script>
+<style>
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}.tabs .btn{min-height:48px;padding:0 22px}.tabs .btn.on{background:var(--c0);border-color:var(--c0);color:var(--c5)}
+.big{font-size:2.2rem;font-weight:800;color:var(--c0);line-height:1.1}.kpi small{display:block;color:var(--mut)}
+.bars{display:grid;gap:8px;margin-top:8px}.bar{display:grid;grid-template-columns:minmax(90px,34%) 1fr auto;gap:10px;align-items:center;font-size:.92rem}
+.bar i{display:block;height:14px;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--clay));min-width:4px}.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec{display:none}.sec.on{display:block}.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.f2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.item .acts2{display:flex;gap:8px}
+</style></head><body>
+<main id="main"><div class="wrap page"><h1><span class="en">Owner page</span><span class="ar">صفحة المالك</span></h1>
+<p class="lead"><span class="en">See your medicine list, add branches and staff, and edit medicine data. This page has its own sign-in.</span><span class="ar">شوف قايمة الأدوية، وضيف فروع وموظفين، وعدّل بيانات الأدوية. الصفحة دي ليها دخول لوحدها.</span></p>
+<div id="deny" class="notice bad" style="display:none"><span class="en">Only pharmacy owner accounts can use this page. Please sign in as an owner.</span><span class="ar">الصفحة دي لحسابات مالكي الصيدليات بس. سجّل دخول كمالك.</span> <a href="/login.html?next=/owner.html" class="btn sm"><span class="en">Sign in</span><span class="ar">دخول</span></a></div>
+<div id="app" style="display:none">
+<div class="tabs" id="tabs"></div>
+
+<section class="sec on" id="s-dash"><div class="stats" id="kpis"></div>
+<div class="two" style="margin-top:18px"><div class="panel"><h2 id="t1"></h2><div class="bars" id="b-form"></div></div><div class="panel"><h2 id="t2"></h2><div class="bars" id="b-ing"></div></div>
+<div class="panel"><h2 id="t3"></h2><div class="bars" id="b-mfr"></div></div><div class="panel"><h2 id="t4"></h2><div class="bars" id="b-src"></div><p id="cls" style="margin-top:12px"></p></div></div>
+<p><small id="note"></small></p></section>
+
+<section class="sec" id="s-med"><div class="panel"><h2 id="mh"></h2><div class="row"><input id="mq" placeholder="" aria-label="search"><button class="btn" id="msb"></button><button class="btn soft" id="mnew"></button></div>
+<div class="list" id="ml"></div><div class="row"><button class="btn ghost sm" id="mp"></button><span id="mpg" style="text-align:center"></span><button class="btn ghost sm" id="mn"></button></div></div>
+<div class="panel" id="mform" style="display:none"><h2 id="mft"></h2><div class="f2"><div><label id="l-n"></label><input id="f-name" maxlength="300"></div><div><label id="l-na"></label><input id="f-ar" maxlength="300"></div>
+<div><label id="l-s"></label><input id="f-str" maxlength="100"></div><div><label id="l-f"></label><input id="f-form" maxlength="100"></div><div><label id="l-m"></label><input id="f-mfr" maxlength="200"></div><div><label id="l-b"></label><input id="f-bar" maxlength="64"></div></div>
+<label id="l-i"></label><input id="f-ing"><p><small id="l-ih"></small></p><div class="row"><button class="btn" id="msave"></button><button class="btn ghost" id="mcancel"></button></div></div></section>
+
+<section class="sec" id="s-br"><div class="panel"><h2 id="bh"></h2><div class="list" id="bl"></div>
+<div class="f2"><input id="bn" maxlength="200"><input id="ba" maxlength="200"><input id="bc" maxlength="100"></div><div class="row" style="margin-top:10px"><button class="btn" id="bad"></button></div></div></section>
+
+<section class="sec" id="s-st"><div class="panel"><h2 id="sh"></h2><div class="list" id="sl"></div>
+<div class="f2"><input id="sn" maxlength="200"><input id="se" type="email" dir="ltr"><input id="sp" type="password" dir="ltr" autocomplete="new-password"><select id="sr"></select><select id="sb"></select></div><div class="row" style="margin-top:10px"><button class="btn" id="sad"></button></div><p><small id="spn"></small></p></div>
+<div class="panel"><h2 id="dh"></h2><p id="dp"></p><div class="row"><input id="dl" value="Counter 1"><button class="btn" id="mk"></button></div><div id="lk"></div></div></section>
+</div></div></main>
+<script>MS.init({auth:false,run:async function(){
+var T=MS.T,E=MS.esc,$=MS.$;
+if(!MS.isOwner()){$("#deny").style.display="block";return}
+var me;try{me=await MS.api("GET","/auth/me")}catch(e){$("#deny").style.display="block";return}
+if(me.roles.indexOf("pharmacy_owner")<0){$("#deny").style.display="block";return}
+$("#app").style.display="block";var pid=(me.pharmacy_ids||[])[0];
+var TABS=[["dash",T("Dashboard","اللوحة")],["med",T("Medicines","الأدوية")],["br",T("Branches","الفروع")],["st",T("Staff","الموظفين")]];
+function show(k){document.querySelectorAll(".sec").forEach(function(s){s.classList.toggle("on",s.id=="s-"+k)});document.querySelectorAll("#tabs .btn").forEach(function(b){b.classList.toggle("on",b.dataset.k==k)})}
+$("#tabs").innerHTML=TABS.map(function(t){return '<button type="button" class="btn soft" data-k="'+t[0]+'">'+t[1]+"</button>"}).join("");
+document.querySelectorAll("#tabs .btn").forEach(function(b){b.onclick=function(){show(b.dataset.k);if(b.dataset.k=="dash")dash();if(b.dataset.k=="med")meds();if(b.dataset.k=="br")brs();if(b.dataset.k=="st")sts()}});show("dash");
+function bars(id,arr){var m=Math.max.apply(null,arr.map(function(x){return x.count}).concat([1]));$(id).innerHTML=arr.length?arr.map(function(x){return '<div class="bar"><span title="'+E(x.label||"")+'">'+E(x.label||T("Not set","غير محدد"))+'</span><i style="width:'+Math.max(2,Math.round(x.count/m*100))+'%"></i><b>'+x.count+"</b></div>"}).join(""):"<small>"+T("No data","مفيش بيانات")+"</small>"}
+async function dash(){var o=await MS.api("GET","/owner/overview");
+function k(n,l,s){return '<div class="kpi card"><div class="big">'+n+"</div><b>"+l+"</b>"+(s?"<small>"+s+"</small>":"")+"</div>"}
+$("#kpis").innerHTML=k(o.medications.toLocaleString(),T("Medicines in the list","أدوية في القايمة"))+k(o.with_active_ingredients.toLocaleString(),T("With active ingredients","ليها مواد فعالة"),T("Missing: ","ناقص: ")+o.without_active_ingredients.toLocaleString())+k(o.branches,T("Branches","فروع"))+k(o.staff,T("Staff","موظفين"))+k(o.counter_sessions,T("Counter requests","طلبات الكاونتر"));
+$("#t1").textContent=T("Medicine types (form)","أنواع الأدوية (الشكل)");$("#t2").textContent=T("Most common active ingredients","أكتر المواد الفعالة");$("#t3").textContent=T("Makers","الشركات المصنّعة");$("#t4").textContent=T("Where the data came from","مصدر البيانات");
+bars("#b-form",o.by_form);bars("#b-ing",o.top_ingredients);bars("#b-mfr",o.by_manufacturer);bars("#b-src",o.by_source);
+$("#cls").innerHTML=o.ingredient_classes.length?"<b>"+T("Ingredient groups: ","مجموعات المواد: ")+"</b>"+o.ingredient_classes.map(function(x){return E(x.label)+" ("+x.count+")"}).join("، "):"<small>"+T("No ingredient groups are recorded in the data.","مفيش مجموعات مواد مسجلة في البيانات.")+"</small>";
+$("#note").textContent=T("These are counts of what is in the list. Empty fields stay empty. Nothing here says a medicine is safe.","دي أعداد اللي موجود في القايمة. الخانات الفاضية بتفضل فاضية. مفيش حاجة هنا بتقول إن دواء آمن.")}
+var page=1,editing=null;
+$("#mh").textContent=T("Medicine list","قايمة الأدوية");$("#mq").placeholder=T("Search by name","ابحث بالاسم");$("#msb").textContent=T("Search","بحث");$("#mnew").textContent=T("+ Add medicine","+ إضافة دواء");$("#mp").textContent=T("Back","السابق");$("#mn").textContent=T("Next","التالي");
+async function meds(){var q=$("#mq").value.trim();var r=await MS.api("GET","/owner/medications?page="+page+"&q="+encodeURIComponent(q));
+$("#ml").innerHTML=r.items.map(function(m,i){var ing=Array.isArray(m.active_ingredients)?m.active_ingredients.join(", "):T("No ingredient data","مفيش بيانات مواد");return '<div class="item"><div><b>'+E(m.name)+(m.name_ar?" · "+E(m.name_ar):"")+"</b><small>"+E([m.strength,m.dosage_form,m.manufacturer].filter(Boolean).join(" · ")||"")+"</small><small>"+E(ing)+"</small>"+(m.source_is_synthetic_test_data?'<span class="tag syn">SYNTHETIC/TEST</span>':"")+'</div><div class="acts2"><button class="btn sm soft" data-e="'+i+'">'+T("Edit","تعديل")+'</button><button class="btn sm danger" data-d="'+i+'">'+T("Delete","مسح")+"</button></div></div>"}).join("")||"<p>"+T("Nothing found.","مفيش نتائج.")+"</p>";
+$("#mpg").textContent=page+" / "+Math.max(1,Math.ceil(r.total/r.page_size))+" ("+r.total.toLocaleString()+")";$("#mp").disabled=page<=1;$("#mn").disabled=page*r.page_size>=r.total;
+document.querySelectorAll("[data-e]").forEach(function(b){b.onclick=function(){form(r.items[b.dataset.e])}});
+document.querySelectorAll("[data-d]").forEach(function(b){b.onclick=async function(){var m=r.items[b.dataset.d];if(!confirm(T("Delete this medicine from the list?","تمسح الدوا ده من القايمة؟")+"\n"+m.name))return;try{await MS.api("DELETE","/owner/medications/"+m.id);MS.toast(T("Deleted","اتمسح"));meds()}catch(e){MS.toast(e.message,true)}}})}
+$("#msb").onclick=function(){page=1;meds()};$("#mq").onkeydown=function(e){if(e.key=="Enter"){page=1;meds()}};$("#mp").onclick=function(){page--;meds()};$("#mn").onclick=function(){page++;meds()};
+var LB={"l-n":["Name","الاسم"],"l-na":["Arabic name","الاسم بالعربي"],"l-s":["Strength","التركيز"],"l-f":["Form (tablet, syrup...)","الشكل (أقراص، شراب...)"],"l-m":["Maker","الشركة"],"l-b":["Barcode","الباركود"],"l-i":["Active ingredients (comma separated)","المواد الفعالة (افصل بفاصلة)"]};
+Object.keys(LB).forEach(function(k){$("#"+k).textContent=T(LB[k][0],LB[k][1])});
+$("#l-ih").textContent=T("Saved as typed by you. It is not checked by a reviewer. Leave empty if you do not know.","بتتسجل زي ما كتبتها. محدش راجعها. سيبها فاضية لو مش عارف.");$("#msave").textContent=T("Save","حفظ");$("#mcancel").textContent=T("Cancel","إلغاء");
+function form(m){editing=m;$("#mform").style.display="block";$("#mft").textContent=m?T("Edit medicine","تعديل دواء"):T("Add medicine","إضافة دواء");
+$("#f-name").value=m?m.name:"";$("#f-ar").value=m&&m.name_ar||"";$("#f-str").value=m&&m.strength||"";$("#f-form").value=m&&m.dosage_form||"";$("#f-mfr").value=m&&m.manufacturer||"";$("#f-bar").value=m&&m.barcode||"";$("#f-ing").value=m&&Array.isArray(m.active_ingredients)?m.active_ingredients.join(", "):"";$("#mform").scrollIntoView({behavior:"smooth"})}
+$("#mnew").onclick=function(){form(null)};$("#mcancel").onclick=function(){$("#mform").style.display="none"};
+$("#msave").onclick=async function(){var b={name:$("#f-name").value,name_ar:$("#f-ar").value,strength:$("#f-str").value,dosage_form:$("#f-form").value,manufacturer:$("#f-mfr").value,barcode:$("#f-bar").value,active_ingredients:$("#f-ing").value.split(/[,،]/).map(function(x){return x.trim()}).filter(Boolean)};
+try{if(editing)await MS.api("PUT","/owner/medications/"+editing.id,b);else await MS.api("POST","/owner/medications",b);MS.toast(T("Saved","اتحفظ"));$("#mform").style.display="none";meds()}catch(e){MS.toast(e.message,true)}};
+var BR=[];$("#bh").textContent=T("Pharmacy branches","فروع الصيدلية");$("#bn").placeholder=T("Branch name","اسم الفرع");$("#ba").placeholder=T("Address","العنوان");$("#bc").placeholder=T("City","المدينة");$("#bad").textContent=T("Add branch","إضافة فرع");
+async function brs(){BR=await MS.api("GET","/pharmacies/"+pid+"/branches");$("#bl").innerHTML=BR.map(function(b){return '<div class="item"><div><b>'+E(b.name)+"</b><small>"+E([b.address,b.city].filter(Boolean).join(" · "))+"</small></div></div>"}).join("")||"<p>"+T("No branches yet.","لسه مفيش فروع.")+"</p>"}
+$("#bad").onclick=async function(){try{await MS.api("POST","/pharmacies/"+pid+"/branches",{name:$("#bn").value.trim(),address:$("#ba").value.trim()||null,city:$("#bc").value.trim()||null});$("#bn").value=$("#ba").value=$("#bc").value="";MS.toast(T("Branch added","الفرع اتضاف"));brs()}catch(e){MS.toast(e.message,true)}};
+var RL={pharmacist:["Pharmacist","صيدلي"],receptionist:["Receptionist","استقبال"],device_operator:["Counter operator","مشغل كاونتر"],pharmacy_owner:["Owner","مالك"]};
+$("#sh").textContent=T("Staff","الموظفين");$("#sn").placeholder=T("Full name","الاسم بالكامل");$("#se").placeholder="Email";$("#sp").placeholder=T("Password (min 12 characters)","كلمة السر");$("#sad").textContent=T("Add staff member","إضافة موظف");
+$("#spn").textContent=T("Share the password with the staff member yourself. It is not shown again.","إدي كلمة السر للموظف بنفسك. مش هتظهر تاني.");
+$("#sr").innerHTML=["pharmacist"].map(function(r){return '<option value="'+r+'">'+T(RL[r][0],RL[r][1])+"</option>"}).join("");
+async function sts(){var br=await MS.api("GET","/pharmacies/"+pid+"/branches");$("#sb").innerHTML='<option value="">'+T("Any branch","أي فرع")+"</option>"+br.map(function(b){return '<option value="'+b.id+'">'+E(b.name)+"</option>"}).join("");
+var s=await MS.api("GET","/pharmacies/"+pid+"/staff");$("#sl").innerHTML=s.map(function(x){return '<div class="item"><div><b>'+E(x.full_name)+"</b><small dir=\"ltr\">"+E(x.email)+"</small></div><span class=\"tag\">"+E(RL[x.role]?T(RL[x.role][0],RL[x.role][1]):x.role)+"</span>"+(x.role=="pharmacist"?'<select class="sbr" data-u="'+x.user_id+'" aria-label="branch"><option value="">'+T("No branch","بدون فرع")+"</option>"+br.map(function(b){return '<option value="'+b.id+'"'+(b.id==x.branch_id?" selected":"")+">"+E(b.name)+"</option>"}).join("")+"</select>":"")+"</div>"}).join("")||"<p>"+T("No staff yet.","لسه مفيش موظفين.")+"</p>"}
+document.addEventListener("change",async function(ev){var t=ev.target;if(!t.classList||!t.classList.contains("sbr"))return;try{await MS.api("PUT","/pharmacies/"+pid+"/staff/"+t.dataset.u+"/branch",{branch_id:t.value||null});MS.toast(T("Branch saved","الفرع اتحفظ"))}catch(e){MS.toast(e.message,true)}});
+$("#sad").onclick=async function(){try{await MS.api("POST","/pharmacies/"+pid+"/staff",{full_name:$("#sn").value.trim(),email:$("#se").value.trim(),password:$("#sp").value,role:$("#sr").value,branch_id:$("#sb").value||null});$("#sn").value=$("#se").value=$("#sp").value="";MS.toast(T("Staff member added","الموظف اتضاف"));sts()}catch(e){MS.toast(e.message,true)}};
+$("#dh").textContent=T("Link a counter screen","ربط شاشة كاونتر");$("#dp").textContent=T("Makes a link for the counter tablet. You will see it only once.","بيعمل رابط لتابلت الكاونتر. هيظهرلك مرة واحدة بس.");$("#mk").textContent=T("Create link","إنشاء الرابط");
+$("#mk").onclick=async function(){try{var r=await MS.api("POST","/pharmacies/"+pid+"/devices",{label:$("#dl").value.trim()||"Counter"});var u=location.origin+"/counter.html#t="+r.device_token;$("#lk").innerHTML='<div class="notice"><b>'+T("Open this link on the counter screen:","افتح الرابط ده على شاشة الكاونتر:")+'</b><p dir="ltr" style="word-break:break-all"><a href="'+u+'">'+E(u)+"</a></p></div>"}catch(e){MS.toast(e.message,true)}};
+await dash();
+}});</script></body></html>

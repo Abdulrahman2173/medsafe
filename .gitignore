@@ -1,0 +1,30 @@
+# secrets / local state
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+pwfile*
+# restricted data (academic use only): never commit, see README "Data"
+*.csv
+eg_drugs*
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# node
+node_modules/
+dist/
+# flutter / android
+mobile/build/
+mobile/.dart_tool/
+mobile/android/.gradle/
+mobile/android/local.properties
+# misc
+*.log
+.DS_Store

@@ -1,0 +1,312 @@
+[
+ {
+  "condition_key": "kidney",
+  "condition_en": "Kidney condition",
+  "condition_ar": "مرض الكلى",
+  "ingredient": "paracetamol",
+  "statement_en": "NHS: paracetamol may not be suitable if you have a kidney or liver condition. Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/paracetamol-for-adults/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "liver",
+  "condition_en": "Liver condition",
+  "condition_ar": "مرض الكبد",
+  "ingredient": "paracetamol",
+  "statement_en": "NHS: paracetamol may not be suitable if you have a kidney or liver condition. Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/paracetamol-for-adults/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "ulcer",
+  "condition_en": "Stomach ulcer",
+  "condition_ar": "قرحة المعدة",
+  "ingredient": "ibuprofen",
+  "statement_en": "NHS: ibuprofen is not suitable for everyone and may not be suitable if you have a stomach ulcer or have had one (as listed on the page). Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/ibuprofen-for-adults/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "asthma",
+  "condition_en": "Asthma",
+  "condition_ar": "الربو",
+  "ingredient": "ibuprofen",
+  "statement_en": "NHS: ibuprofen may not be suitable if you have asthma or allergies such as hay fever. Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/ibuprofen-for-adults/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "heart",
+  "condition_en": "Heart condition",
+  "condition_ar": "مرض القلب",
+  "ingredient": "ibuprofen",
+  "statement_en": "NHS: ibuprofen is not suitable for everyone and may not be suitable if you have a heart condition (as listed on the page). Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/ibuprofen-for-adults/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "liver",
+  "condition_en": "Liver condition",
+  "condition_ar": "مرض الكبد",
+  "ingredient": "ibuprofen",
+  "statement_en": "NHS: ibuprofen is not suitable for everyone and may not be suitable if you have liver condition (as listed on the page). Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/ibuprofen-for-adults/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "kidney",
+  "condition_en": "Kidney condition",
+  "condition_ar": "مرض الكلى",
+  "ingredient": "ibuprofen",
+  "statement_en": "NHS: ibuprofen is not suitable for everyone and may not be suitable if you have kidney condition (as listed on the page). Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/ibuprofen-for-adults/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "pregnancy",
+  "condition_en": "Pregnancy",
+  "condition_ar": "الحمل",
+  "ingredient": "ibuprofen",
+  "statement_en": "NHS: avoid ibuprofen during pregnancy unless a doctor or pharmacist advises it.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/ibuprofen-for-adults/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "ulcer",
+  "condition_en": "Stomach ulcer",
+  "condition_ar": "قرحة المعدة",
+  "ingredient": "naproxen",
+  "statement_en": "NHS: naproxen is not suitable for everyone and may not be suitable if you have a stomach ulcer or have had one (as listed on the page). Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/naproxen/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "asthma",
+  "condition_en": "Asthma",
+  "condition_ar": "الربو",
+  "ingredient": "naproxen",
+  "statement_en": "NHS: naproxen is not suitable for everyone and may not be suitable if you have asthma (as listed on the page). Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/naproxen/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "heart",
+  "condition_en": "Heart condition",
+  "condition_ar": "مرض القلب",
+  "ingredient": "naproxen",
+  "statement_en": "NHS: naproxen is not suitable for everyone and may not be suitable if you have a heart condition (as listed on the page). Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/naproxen/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "liver",
+  "condition_en": "Liver condition",
+  "condition_ar": "مرض الكبد",
+  "ingredient": "naproxen",
+  "statement_en": "NHS: naproxen is not suitable for everyone and may not be suitable if you have liver condition (as listed on the page). Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/naproxen/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "kidney",
+  "condition_en": "Kidney condition",
+  "condition_ar": "مرض الكلى",
+  "ingredient": "naproxen",
+  "statement_en": "NHS: naproxen is not suitable for everyone and may not be suitable if you have kidney condition (as listed on the page). Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/naproxen/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "pregnancy",
+  "condition_en": "Pregnancy",
+  "condition_ar": "الحمل",
+  "ingredient": "naproxen",
+  "statement_en": "NHS: naproxen is not suitable for everyone and may not be suitable if you have are pregnant or planning pregnancy (as listed on the page). Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/naproxen/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "ulcer",
+  "condition_en": "Stomach ulcer",
+  "condition_ar": "قرحة المعدة",
+  "ingredient": "aspirin",
+  "statement_en": "NHS: aspirin is not suitable for everyone and may not be suitable if you have a stomach ulcer or have had one (as listed on the page). Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/aspirin-for-pain-relief/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "asthma",
+  "condition_en": "Asthma",
+  "condition_ar": "الربو",
+  "ingredient": "aspirin",
+  "statement_en": "NHS: aspirin is not suitable for everyone and may not be suitable if you have asthma (as listed on the page). Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/aspirin-for-pain-relief/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "heart",
+  "condition_en": "Heart condition",
+  "condition_ar": "مرض القلب",
+  "ingredient": "aspirin",
+  "statement_en": "NHS: aspirin may not be suitable if you have heart failure. Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/aspirin-for-pain-relief/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "liver",
+  "condition_en": "Liver condition",
+  "condition_ar": "مرض الكبد",
+  "ingredient": "aspirin",
+  "statement_en": "NHS: aspirin is not suitable for everyone and may not be suitable if you have liver condition (as listed on the page). Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/aspirin-for-pain-relief/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "kidney",
+  "condition_en": "Kidney condition",
+  "condition_ar": "مرض الكلى",
+  "ingredient": "aspirin",
+  "statement_en": "NHS: aspirin is not suitable for everyone and may not be suitable if you have kidney condition (as listed on the page). Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/aspirin-for-pain-relief/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "asthma",
+  "condition_en": "Asthma",
+  "condition_ar": "الربو",
+  "ingredient": "diclofenac",
+  "statement_en": "NHS: diclofenac is not suitable for everyone and may not be suitable if you have asthma (as listed on the page). Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/diclofenac/who-can-and-cannot-take-or-use-diclofenac/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "ulcer",
+  "condition_en": "Stomach ulcer",
+  "condition_ar": "قرحة المعدة",
+  "ingredient": "diclofenac",
+  "statement_en": "NHS: diclofenac is not suitable for everyone and may not be suitable if you have a stomach ulcer or have had one (as listed on the page). Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/diclofenac/who-can-and-cannot-take-or-use-diclofenac/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "high_bp",
+  "condition_en": "High blood pressure",
+  "condition_ar": "ضغط الدم المرتفع",
+  "ingredient": "diclofenac",
+  "statement_en": "NHS: diclofenac may not be suitable if you have high blood pressure. Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/diclofenac/who-can-and-cannot-take-or-use-diclofenac/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "heart",
+  "condition_en": "Heart condition",
+  "condition_ar": "مرض القلب",
+  "ingredient": "diclofenac",
+  "statement_en": "NHS: diclofenac may not be suitable if you have heart failure. Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/diclofenac/who-can-and-cannot-take-or-use-diclofenac/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "liver",
+  "condition_en": "Liver condition",
+  "condition_ar": "مرض الكبد",
+  "ingredient": "diclofenac",
+  "statement_en": "NHS: diclofenac may not be suitable if you have severe liver disease. Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/diclofenac/who-can-and-cannot-take-or-use-diclofenac/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "kidney",
+  "condition_en": "Kidney condition",
+  "condition_ar": "مرض الكلى",
+  "ingredient": "diclofenac",
+  "statement_en": "NHS: diclofenac is not suitable for everyone and may not be suitable if you have kidney condition (as listed on the page). Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/diclofenac/who-can-and-cannot-take-or-use-diclofenac/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "pregnancy",
+  "condition_en": "Pregnancy",
+  "condition_ar": "الحمل",
+  "ingredient": "diclofenac",
+  "statement_en": "NHS: diclofenac is not suitable for everyone and may not be suitable if you have are pregnant or planning pregnancy (as listed on the page). Ask a pharmacist or doctor.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/diclofenac/who-can-and-cannot-take-or-use-diclofenac/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "high_bp",
+  "condition_en": "High blood pressure",
+  "condition_ar": "ضغط الدم المرتفع",
+  "ingredient": "pseudoephedrine",
+  "statement_en": "NHS: tell your doctor or pharmacist before taking pseudoephedrine if you have high blood pressure.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/pseudoephedrine/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "heart",
+  "condition_en": "Heart condition",
+  "condition_ar": "مرض القلب",
+  "ingredient": "pseudoephedrine",
+  "statement_en": "NHS: tell your doctor or pharmacist before taking pseudoephedrine if you have heart condition.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/pseudoephedrine/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "diabetes",
+  "condition_en": "Diabetes",
+  "condition_ar": "السكري",
+  "ingredient": "pseudoephedrine",
+  "statement_en": "NHS: tell your doctor or pharmacist before taking pseudoephedrine if you have diabetes.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/pseudoephedrine/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "liver",
+  "condition_en": "Liver condition",
+  "condition_ar": "مرض الكبد",
+  "ingredient": "pseudoephedrine",
+  "statement_en": "NHS: tell your doctor or pharmacist before taking pseudoephedrine if you have liver condition.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/pseudoephedrine/",
+  "retrieved_on": "2026-11-28"
+ },
+ {
+  "condition_key": "kidney",
+  "condition_en": "Kidney condition",
+  "condition_ar": "مرض الكلى",
+  "ingredient": "pseudoephedrine",
+  "statement_en": "NHS: tell your doctor or pharmacist before taking pseudoephedrine if you have kidney condition.",
+  "source_name": "NHS (nhs.uk)",
+  "source_url": "https://www.nhs.uk/medicines/pseudoephedrine/",
+  "retrieved_on": "2026-11-28"
+ }
+]
