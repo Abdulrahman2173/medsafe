@@ -66,6 +66,11 @@ def create_app() -> FastAPI:
         return {"status": "ok"}
 
     app.include_router(v1)
+    @v1.get("/public/features", tags=["system"])
+    def public_features():
+        from app.ai import vision
+        return {"ai_reader": vision.enabled()}
+
     @v1.get("/public/stats", tags=["system"])
     def public_stats():
         """Aggregate counts only (no personal data)."""

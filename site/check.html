@@ -1,12 +1,13 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Drug check and allergies | MedSafe Access</title><link rel="icon" href="/img/logo.svg?v=4" type="image/svg+xml"><link rel="stylesheet" href="/css/style.css"><script src="/js/app.js"></script><script src="/js/fx.js" defer></script>
-<style>.scan video{width:100%;max-width:420px;border-radius:18px;background:#20212B}.ocr{background:#FBF6EF;border:1px dashed #E3C9A8;border-radius:14px;padding:12px;font-size:.95rem;white-space:pre-wrap;max-height:160px;overflow:auto}</style></head><body>
+<style>.scan video{width:100%;max-width:420px;border-radius:18px;background:#011C40}.ocr{background:#FFFFFF;border:1px dashed #A7EBF2;border-radius:14px;padding:12px;font-size:.95rem;white-space:pre-wrap;max-height:160px;overflow:auto}</style></head><body>
 <main id="main"><div class="wrap page"><img class="pimg" src="/img/ph-tablets.jpg" alt="" width="150" height="100"><h1><span class="en">Drug check and my allergies</span><span class="ar">فحص الدوا وحساسيتي</span></h1>
 <p class="lead"><span class="en">Find your medicine: type its name, scan its code, or take a photo of the box. You confirm the medicine first, then we check it.</span><span class="ar">دوّر على دواءك: اكتب اسمه، أو امسح الكود، أو صوّر العلبة. إنت بتأكد الدواء الأول، وبعدين نفحصه.</span></p>
 
 <div class="panel scan"><h2><span class="en">1. Find the medicine</span><span class="ar">1. حدد الدواء</span></h2>
 <div class="row"><input id="q" placeholder="Name, active ingredient or barcode / الاسم أو المادة الفعالة أو الباركود" aria-label="search"><button class="btn" id="go"><span class="en">Search</span><span class="ar">بحث</span></button></div>
 <div class="row" style="margin-top:12px"><button class="btn soft" id="qr" type="button"><span class="en">Scan QR / barcode with camera</span><span class="ar">امسح QR / باركود بالكاميرا</span></button><label class="btn soft" for="img" style="margin:0;cursor:pointer"><span class="en">Photo of the box</span><span class="ar">صورة العلبة</span></label><input id="img" type="file" accept="image/*" capture="environment" style="display:none"></div>
+
 <video id="vid" playsinline muted style="display:none"></video><div id="ocrbox" style="display:none"><h3><span class="en">Text read from the image</span><span class="ar">النص المستخرج من الصورة</span></h3><div class="ocr" id="ocr"></div><p style="margin:10px 0 4px"><span class="en">If the text is wrong, fix it and search again:</span><span class="ar">لو الكلام غلط، صححه واضغط بحث:</span></p><div class="row"><input id="ocrtxt" type="text" style="flex:1;min-width:200px" maxlength="120" aria-label="text read from image"><button class="btn soft" id="ocrgo" type="button"><span class="en">Search this text</span><span class="ar">ابحث بالنص ده</span></button></div></div>
 <div id="note"></div><div class="list" id="cands"></div></div>
 <div class="panel" id="rp" style="display:none"><h2><span class="en">2. Result</span><span class="ar">2. النتيجة</span></h2><div id="out"></div></div>
@@ -40,9 +41,13 @@ function block(title,x){var msg=MS.lang=="ar"?x.message_ar:x.message_en;var al=(
 var gaps=(x.gaps||[]).map(function(g){return"<p><small>"+MS.esc(typeof g=="string"?g:(g[MS.lang]||g.en||""))+"</small></p>"}).join("");
 var dis=(!msg&&x.overall_level=="no_known_match")?(MS.lang=="ar"?x.disclaimer_ar:x.disclaimer_en):"";
 return '<div class="res '+MS.levelClass(x.overall_level)+'"><h3>'+title+"</h3><b>"+MS.levelText(x.overall_level)+"</b>"+al+gaps+"<p>"+MS.esc(msg||dis||"")+"</p>"+"</div>"}
+function aiBlock(a){if(!a||a.status=="off")return"";var h='<div class="panel" style="margin-top:12px"><h4>'+MS.T("AI second look (suggestion, not verified)","نظرة ثانية بالذكاء الاصطناعي (اقتراح، لم يتم التحقق)")+"</h4>";
+if(a.status=="unavailable")return h+"<p>"+MS.T("Not available right now.","غير متاح دلوقتي.")+"</p></div>";
+if(!(a.concerns||[]).length)return h+"<p>"+MS.T("No concern was flagged. This does not mean the medicine is safe: ask the pharmacist.","مفيش ملاحظة اتسجلت. ده مش معناه إن الدواء آمن: اسأل الصيدلي.")+"</p></div>";
+return h+"<ul>"+a.concerns.map(function(c){return"<li>"+(c.serious?"<b>!! </b>":"")+"<b>"+MS.esc(c.ingredient)+" / "+MS.esc(c.patient_item)+"</b>: "+MS.esc(MS.lang=="ar"?c.reason_ar:c.reason_en)+"</li>"}).join("")+"</ul></div>"}
 function render(r){MS.$("#rp").style.display="block";var m=r.medication||{};
 MS.$("#out").innerHTML="<h3>"+MS.esc(m.name)+'</h3><p class="lead"><b>'+MS.T("Active ingredients: ","المواد الفعالة: ")+"</b>"+MS.esc((m.active_ingredients||[]).join(", ")||MS.T("information unavailable","المعلومة غير متاحة"))+"</p>"+block(MS.T("Your allergies","حساسيتك"),r.allergy||{})+block(MS.T("Your conditions","حالاتك الصحية"),r.conditions||{overall_level:"review_required",gaps:[]})+block(MS.T("Interactions with your medicines","التداخل مع أدويتك"),r.interactions||{})+
-(r.emergency_guidance?'<div class="notice bad">'+MS.esc(r.emergency_guidance)+"</div>":"")+'<div class="row"><button class="btn soft" id="addm">'+MS.T("Add to my medicines","أضفه لأدويتي")+"</button></div>";
+aiBlock(r.ai_review)+(r.emergency_guidance?'<div class="notice bad">'+MS.esc(r.emergency_guidance)+"</div>":"")+'<div class="row"><button class="btn soft" id="addm">'+MS.T("Add to my medicines","أضفه لأدويتي")+"</button></div>";
 MS.$("#addm").onclick=async function(){try{await MS.api("POST","/patients/me/medications",{medication_id:m.id,status:"current"});MS.toast(MS.T("Added","تمت الإضافة"))}catch(e){MS.toast(e.message,true)}};
 MS.$("#rp").scrollIntoView({behavior:"smooth"})}
 (function(){

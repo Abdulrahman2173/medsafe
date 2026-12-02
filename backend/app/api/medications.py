@@ -1,9 +1,10 @@
 from starlette.concurrency import run_in_threadpool
 import uuid
-from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, File, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, File, Request, Form
 from sqlalchemy import select, or_, func
 from sqlalchemy.orm import Session
 from app.ai import ocr as ocr_mod
+from app.ai import vision as vision_mod
 from app.ai.matching import match
 from app.core.config import get_settings
 from app.core.deps import current_user, current_patient, client_ip
@@ -61,19 +62,42 @@ async def scan(request: Request, image: UploadFile = File(...), user: User = Dep
     if len(data) > s.upload_max_bytes:
         raise HTTPException(413, "Image too large")
     sniff_image(data)  # validates real file type from magic bytes, not the filename/content-type
-    try:
-        cat_ = svc.catalog(db)
-
-        def _stop(text):  # stop reading more passes once the text already points to a clear candidate
-            r_ = match(text, None, cat_, s.match_min_confidence)
-            return r_["outcome"] == "candidates" and r_["candidates"][0]["confidence"] >= 0.6
-        o = await run_in_threadpool(ocr_mod.run_ocr, data, _stop)
-    except ocr_mod.OcrUnavailable:
+    cat_ = svc.catalog(db)
+    ocr_err = None
+    o = None
+    ai = {"used": False}
+    vtext = ""
+    # AI reader first (when enabled): its output is only text; the matcher decides identity, the patient confirms.
+    if vision_mod.enabled():
+        try:
+            v = await run_in_threadpool(vision_mod.read_text, data)
+            ai = {"used": True, "provider": v["provider"], "readable": v["readable"]}
+            if v["readable"]:
+                vtext = v["text"]
+        except vision_mod.VisionUnavailable:
+            ai = {"used": False, "failed": True}
+    ai_ok = bool(vtext) and any(c["confidence"] >= 0.6 for c in match(vtext, None, cat_, s.match_min_confidence)["candidates"])
+    if not ai_ok:  # Tesseract is the fallback (and the only reader when AI is off, down, or unsure)
+        try:
+            def _stop(text):
+                r_ = match((vtext + " " + text).strip(), None, cat_, s.match_min_confidence)
+                return r_["outcome"] == "candidates" and r_["candidates"][0]["confidence"] >= 0.6
+            o = await run_in_threadpool(ocr_mod.run_ocr, data, _stop)
+        except (ocr_mod.OcrUnavailable, ocr_mod.UnreadableImage) as e:
+            ocr_err = e
+    if vtext:
+        base = o.text if o else ""
+        o = ocr_mod.OcrResult(text=(base + "\n" + vtext).strip(), confidence=max(o.confidence if o else 0.0, 0.6),
+                              word_count=len(vtext.split()), languages=(o.languages if o else []) + ["ai"],
+                              barcode=o.barcode if o else None,
+                              warnings=(o.warnings if o else []) + ["text read by AI reader: may be wrong"])
+        ocr_err = None
+    if o is None:
+        if isinstance(ocr_err, ocr_mod.UnreadableImage):
+            raise HTTPException(422, "The image could not be read in time. Try a closer, clearer photo or search by name.")
         db.add(MedicationScan(patient_id=p.id, outcome="ocr_unavailable"))
         db.commit()
         raise HTTPException(503, "OCR is not available on this server. Use manual search.")
-    except ocr_mod.UnreadableImage:
-        raise HTTPException(422, "The image could not be read in time. Try a closer, clearer photo or search by name.")
     res = match(o.text, o.barcode, svc.catalog(db), s.match_min_confidence) if o.text or o.barcode else \
         {"outcome": "low_confidence", "candidates": [], "detected": {}, "requires_confirmation": True}
     res["candidates"] = [c for c in res["candidates"] if c["confidence"] >= 0.3]  # drop near-zero guesses: never show noise as a suggestion
@@ -90,7 +114,7 @@ async def scan(request: Request, image: UploadFile = File(...), user: User = Dep
     db.commit()
     res.update({"scan_id": str(rec.id), "ocr": {"text": o.text, "confidence": o.confidence, "languages": o.languages,
                                                    "warnings": o.warnings, "barcode": o.barcode},
-                "identification_confidence": res["candidates"][0]["confidence"] if res["candidates"] else 0.0})
+                "ai": ai, "identification_confidence": res["candidates"][0]["confidence"] if res["candidates"] else 0.0})
     if outcome == "low_confidence":
         res["message"] = "We could not identify this medication reliably. Please take another clear photo or search manually."
     else:

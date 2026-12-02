@@ -1,6 +1,9 @@
 import uuid
 from datetime import timedelta
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, UploadFile, File
+from starlette.concurrency import run_in_threadpool
+from app.ai import vision as vision_mod
+from app.security_uploads import sniff_image
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from app.core import security
@@ -53,6 +56,36 @@ def collect(db: Session, user: User, p: PatientProfile, sections: list[str], med
             srcs.add(x.medication.source.name)
     data["sources"] = sorted(srcs)
     return data
+
+
+@router.get("/extract/status")
+def extract_status(_: User = Depends(current_user)):
+    return {"enabled": vision_mod.report_enabled()}
+
+
+@router.post("/extract")
+async def extract(request: Request, file: UploadFile = File(...), user: User = Depends(current_user),
+                  p: PatientProfile = Depends(current_patient), db: Session = Depends(get_db)):
+    """Reads a medical report with the AI reader and returns SUGGESTED items only. Nothing is saved and the file is not kept."""
+    if not vision_mod.report_enabled():
+        raise HTTPException(503, "Report reading is not enabled.")
+    s = get_settings()
+    data = await file.read(s.upload_max_bytes + 1)
+    if len(data) > s.upload_max_bytes:
+        raise HTTPException(413, "File too large")
+    if data.startswith(b"%PDF"):
+        mime = "application/pdf"
+    else:
+        sniff_image(data)
+        mime = "image/jpeg"
+    try:
+        res = await run_in_threadpool(vision_mod.extract_report, data, mime)
+    except vision_mod.VisionUnavailable:
+        raise HTTPException(503, "The report reader is not available right now. Add your details by hand.")
+    audit(db, "report.extract", user.id, "patient", p.id, client_ip(request))  # no content logged
+    db.commit()
+    res["message"] = "These are suggestions read from the file. Review and confirm each item before it is saved."
+    return res
 
 
 @router.post("/generate", status_code=201)

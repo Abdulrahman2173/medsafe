@@ -77,6 +77,25 @@ def check_interactions_ep(body: InteractionCheckIn, request: Request, user: User
     return res
 
 
+def _ai_review(db, p, m, mdict, others):
+    from app.ai import safety_review
+    if not safety_review.enabled():
+        return {"status": "off", "concerns": []}
+    allergies = [x for a in svc.allergy_views(db, p.id) for x in [a.active_ingredient or a.medication_name] if x]
+    conds = [c.condition.name for c in p.conditions if c.condition]
+    meds = []
+    for r in db.scalars(select(PatientMedication).where(PatientMedication.patient_id == p.id, PatientMedication.status == "current")):
+        if r.medication and r.medication.id == m.id:
+            continue
+        nm = r.custom_name or (r.medication.name if r.medication else None)
+        if r.medication:
+            ings = [i.active.name for i in r.medication.ingredients if i.active]
+            nm = f"{nm} ({', '.join(ings)})" if ings else nm
+        if nm:
+            meds.append(nm)
+    return safety_review.review(mdict.get("active_ingredients") or [], allergies, conds, meds)
+
+
 @router.post("/check-medication")
 def check_medication(body: MedicationCheckIn, request: Request, user: User = Depends(current_user),
                      p: PatientProfile = Depends(current_patient), db: Session = Depends(get_db)):
@@ -94,7 +113,13 @@ def check_medication(body: MedicationCheckIn, request: Request, user: User = Dep
     mdict = svc.med_to_dict(m)
     cond = check_conditions(db, p, mdict["active_ingredients"])
     overall = max([allergy["overall_level"], inter["overall_level"], cond["overall_level"]], key=LEVELS.index)
-    res = {"medication": mdict, "overall_level": overall, "allergy": allergy, "interactions": inter, "conditions": cond,
+    pre_ai = overall
+    ai = _ai_review(db, p, m, mdict, others)
+    ai["level_without_ai"] = pre_ai
+    if ai["concerns"]:  # AI can only raise the level, never lower it
+        floor = "high" if any(c["serious"] for c in ai["concerns"]) else "review_required"
+        overall = max([overall, floor], key=LEVELS.index)
+    res = {"medication": mdict, "overall_level": overall, "ai_review": ai, "allergy": allergy, "interactions": inter, "conditions": cond,
            "disclaimer_en": "This is a medication safety support tool, not a diagnosis or prescription. "
                             "Consult a pharmacist or physician before taking any medication.",
            "disclaimer_ar": "هذه أداة مساعدة للسلامة الدوائية وليست تشخيصا أو وصفة طبية. استشر الصيدلي أو الطبيب قبل تناول أي دواء."}

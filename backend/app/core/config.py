@@ -29,6 +29,14 @@ class Settings(BaseSettings):
     interaction_api_url: str = ""
     interaction_api_key: str = ""
     llm_api_key: str = ""
+    # Optional AI image reader (fallback beside Tesseract). Off by default; key comes from env only.
+    vision_enabled: bool = False
+    gemini_api_key: str = ""
+    report_ai_enabled: bool = False  # medical-report extraction; off by default
+    safety_ai_enabled: bool = False  # AI second look in the medication safety check; off by default
+    vision_model: str = "gemini-3.5-flash-lite"
+    vision_timeout_s: float = 20.0
+    vision_daily_limit: int = 200
 
     @property
     def is_prod(self) -> bool:
