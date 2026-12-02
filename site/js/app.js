@@ -120,7 +120,12 @@
     critical: ["Warning: this matches an allergy you saved", "تحذير: ده بيتطابق مع حساسية سجلتها"], high: ["Warning: this matches an allergy you saved", "تحذير: ده بيتطابق مع حساسية سجلتها"],
     review_required: ["Please ask a pharmacist first", "اسأل الصيدلي الأول"], no_known_match: ["We found no match in our data. This does not mean the medicine is safe.", "ملقيناش تطابق في بياناتنا. ده مش معناه إن الدواء آمن."],
   };
-  const levelText = (l) => { const x = LEVEL[l]; return x ? (lang === "ar" ? x[1] : x[0]) : T("Could not be verified", "لم يتم التحقق"); };
+  // Warning wording per result block, so an interaction or condition hit never talks about allergies.
+  const LEVEL_KIND = {
+    interaction: { critical: ["Warning: this may interact with a medicine you take", "تحذير: ده ممكن يتداخل مع دواء بتاخده"], high: ["Warning: this may interact with a medicine you take", "تحذير: ده ممكن يتداخل مع دواء بتاخده"] },
+    condition: { critical: ["Warning: this may not suit a health condition you saved", "تحذير: ده ممكن ما يناسبش حالة صحية مسجلتها"], high: ["Warning: this may not suit a health condition you saved", "تحذير: ده ممكن ما يناسبش حالة صحية مسجلتها"] },
+  };
+  const levelText = (l, kind) => { const x = (kind && LEVEL_KIND[kind] && LEVEL_KIND[kind][l]) || LEVEL[l]; return x ? (lang === "ar" ? x[1] : x[0]) : T("Could not be verified", "لم يتم التحقق"); };
   const levelClass = (l) => "l-" + (LEVEL[l] ? l : "unknown");
   const KIND_AR = {
     ingredient_match: (a) => "المادة (" + a.matched_ingredient + ") هي نفسها اللي عندك منها حساسية.",

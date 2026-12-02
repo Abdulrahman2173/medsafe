@@ -42,7 +42,7 @@ a{color:var(--c3)}
 section.block{padding:40px 0}
 h2.title{text-align:center;font-size:clamp(1.6rem,3.5vw,2.2rem);margin:0 0 8px;color:var(--c0)}
 .sub{text-align:center;color:var(--c3);margin:0 auto 28px;max-width:640px}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .card{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 8px 26px rgba(0,0,0,.08);border:1px solid rgba(2,56,89,.1)}
 a.card{text-decoration:none;color:inherit;display:block;transition:transform .15s,box-shadow .15s}
 a.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.16)}
@@ -318,3 +318,7 @@ html[data-theme=dark] body:after{background:radial-gradient(420px 420px at 12% 7
 html[data-theme=dark] .split section{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.16)!important}
 .bgfx{opacity:.3!important}html[data-theme=dark] .bgfx{opacity:.55!important}
 #thm{display:inline-grid;place-items:center;padding:0}#thm svg{display:block}
+/* Desktop: the inline nav strip must stay transparent; the solid panel is only the mobile dropdown. */
+@media(min-width:1061px){.nav .links,html[data-theme=dark] .nav .links{background:transparent!important;border-color:transparent!important;box-shadow:none!important}}
+/* Anchor jumps land below the sticky nav. */
+[id]{scroll-margin-top:96px}
