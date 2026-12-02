@@ -6,6 +6,12 @@ A medication helper for people who find pharmacies and medicine boxes hard to de
 
 > All accounts, patients and medicines in tests, seed scripts and screenshots are **SYNTHETIC / TEST**. No real patient data is in this repository.
 
+## Live demo
+
+https://medsafe-access.vercel.app
+
+The live demo runs on synthetic (made-up) data only. MedSafe Access is a student academic project, not a medical product, and nothing on the site is medical advice.
+
 ## What it does
 
 **For patients**
@@ -38,6 +44,8 @@ browser (site/)  --->  /api/v1  (FastAPI, backend/)  --->  SQL database (SQLite 
 Levels are `no_known_match`, `review_required`, `high`, `critical`. `no_known_match` is shown with the text that it does not mean the medicine is safe. If the medicine has no ingredient data, or the patient entered free text we cannot map, the result says the check was incomplete instead of staying silent.
 
 **Photo of a box (OCR).** `backend/app/ai/ocr.py` cleans the photo with OpenCV (evens out light, tries rotations and both polarities) and reads it with Tesseract (English, and Arabic when installed). `backend/app/ai/matching.py` then compares the text to the medicine catalog with fuzzy name matching, normalized Arabic spelling, and a score. It returns ranked suggestions. If confidence is low it asks the user to type the name or scan the barcode, and it never picks for the user: the patient must confirm.
+
+**Experimental: Gemini scan reader.** If a Gemini API key is set (`GEMINI_API_KEY`), a box photo can also be read by Google's Gemini model instead of Tesseract, and an optional "AI second look" can add a short comment on a check result. This is experimental: the AI output is an unverified suggestion and can be wrong, the same rules (never diagnose, never prescribe, never say "safe") still apply, and the app works fully without it. Note that Gemini's free tier may use submitted data for training, so do not send real patient photos or data through it.
 
 **Accounts and areas.** Roles: patient, pharmacy owner, pharmacist (receptionist is an old role kept for existing accounts), admin. The browser keeps a separate login per area (patient, staff, owner), so testing two roles in one browser does not log you out.
 
