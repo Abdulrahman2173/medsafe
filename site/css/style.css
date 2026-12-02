@@ -317,3 +317,4 @@ html[data-theme=dark] body:after{background:radial-gradient(420px 420px at 12% 7
 .split h2{background:#023859!important;color:#fff!important}
 html[data-theme=dark] .split section{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.16)!important}
 .bgfx{opacity:.3!important}html[data-theme=dark] .bgfx{opacity:.55!important}
+#thm{display:inline-grid;place-items:center;padding:0}#thm svg{display:block}
